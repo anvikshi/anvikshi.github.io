@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — Тестовый сайт</title>
+  <style>
+    body { margin: 0; font: 16px/1.5 Arial, sans-serif; color: #222; }
+    h1 { margin: 0; padding: 20px; background: #222; color: white; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 10px 20px; background: #eee; }
+    nav a { color: #333; text-decoration: none; }
+    nav a:hover, [aria-current] { text-decoration: underline; }
+    main { max-width: 640px; padding: 0 20px 24px; }
+    h2 { margin: 24px 0 10px; font-size: 21px; }
+    a { color: #164eb6; }
+    form[role="search"] { display: flex; gap: 8px; }
+    input, button { font: inherit; }
+    input[type="search"] { flex: 1; min-width: 0; border: 1px solid #888; }
+    input[type="search"], button { padding: 9px 14px; border-radius: 6px; }
+    button { border: 0; background: #164eb6; color: white; cursor: pointer; }
+    button:hover { background: #103c8b; }
+    label { display: block; padding: 4px 0; cursor: pointer; }
+    #poll { border-top: 1px solid #ddd; margin-top: 24px; }
+    #poll button { margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=103664696', 'ym');
+
+      ym(103664696, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/103664696" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=103733739', 'ym');
+
+      ym(103733739, 'init', {ssr:true, clickmap:true, ecommerce:"dataLayerMetrika", accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/103733739" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+
+  <header><h1>Контакты</h1></header>
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="about.html">О проекте</a>
+    <a href="blog.html">Блог</a>
+    <a href="contacts.html" aria-current="page">Контакты</a>
+  </nav>
+  <main>
+    <p>Здесь мы проверяем, как работают ссылки и формы. Найдите статью
+      в блоге или выберите тему для следующей заметки.</p>
+
+    <h2 id="search">Поиск по сайту</h2>
+    <form id="site-search" role="search" method="get" action="#search">
+      <input type="search" name="q" aria-labelledby="search" placeholder="Например, разметка" required>
+      <button type="submit">Найти</button>
+    </form>
+    <div id="results" aria-live="polite"></div>
+
+    <h2>Как с нами связаться</h2>
+    <a id="email" href="mailto:hello@example.com">hello@example.com</a><br>
+    <a id="phone" href="tel:+70000000000">+7 (000) 000-00-00</a>
+
+    <section id="poll">
+      <h2 id="question">О чём написать в блоге?</h2>
+      <form id="feedback" aria-labelledby="question" method="get" action="#poll">
+        <label><input type="radio" name="vote" value="goals" required> О целях в Метрике</label>
+        <label><input type="radio" name="vote" value="search"> О поиске по сайту</label>
+        <label><input type="radio" name="vote" value="forms"> О формах обратной связи</label>
+        <button type="submit">Отправить</button>
+      </form>
+      <p id="thanks" hidden>Спасибо! Это тестовый опрос, ответы не сохраняются.
+        <a href="contacts.html#poll">Пройти ещё раз</a></p>
+    </section>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const vote = params.get('vote');
+    if (['goals', 'search', 'forms'].includes(vote)) {
+      document.querySelector('#feedback').hidden = true;
+      document.querySelector('#thanks').hidden = false;
+    }
+
+    const pages = [
+      ['index.html', 'Главная', 'стартовая страница для тестирования'],
+      ['about.html', 'О проекте', 'Яндекс Метрика счётчики цели эксперименты'],
+      ['blog.html', 'Блог', 'заметки разметка'],
+      ['post-microdata.html', 'Разметка Microdata', 'микроразметка'],
+      ['post-jsonld.html', 'Разметка JSON-LD', 'jsonld'],
+      ['post-opengraph.html', 'Разметка Open Graph', 'opengraph'],
+      ['contacts.html', 'Контакты', 'телефон почта email поиск опрос формы']
+    ];
+
+    async function pageText(url) {
+      if (location.protocol === 'file:') return '';
+      try {
+        const response = await fetch(url, { signal: AbortSignal.timeout(4000) });
+        if (!response.ok) return '';
+        const template = document.createElement('template');
+        template.innerHTML = await response.text();
+        return template.content.querySelector('main, article')?.textContent || '';
+      } catch { return ''; }
+    }
+
+    async function search(query) {
+      const results = document.querySelector('#results');
+      document.querySelector('[name="q"]').value = query;
+      results.textContent = 'Ищем…';
+      const list = document.createElement('ul');
+      const clean = s => s.toLowerCase().replaceAll('ё', 'е').replace(/\s+/g, ' ');
+      const texts = await Promise.all(pages.map(([url]) => pageText(url)));
+      pages.forEach(([url, title, keywords], i) => {
+        if (!clean(title + ' ' + keywords + ' ' + texts[i]).includes(clean(query))) return;
+        const link = document.createElement('a');
+        link.href = url;
+        link.textContent = title;
+        list.appendChild(document.createElement('li')).append(link);
+      });
+      results.replaceChildren(list.children.length ? list : 'Ничего не найдено. Попробуйте другое слово.');
+    }
+    const query = params.get('q')?.trim();
+    if (query) search(query);
+    else if (params.has('q')) document.querySelector('#results').textContent = 'Введите слово для поиска.';
+  </script>
+</body>
+</html>
